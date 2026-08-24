@@ -50,7 +50,9 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="#download"
+              href="https://drive.google.com/drive/folders/1Bb3J8E4iasxpaT1sZjutUPDVaOO7h1Zv?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-full hover:bg-blue-700 transition-colors duration-200 shadow-md shadow-blue-600/25"
             >
               Download App
@@ -87,7 +89,9 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#download"
+              href="https://drive.google.com/drive/folders/1Bb3J8E4iasxpaT1sZjutUPDVaOO7h1Zv?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
               className="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-full hover:bg-blue-700 transition-colors shadow-md shadow-blue-600/25 w-fit"
             >

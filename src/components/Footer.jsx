@@ -20,7 +20,9 @@ export default function Footer() {
                 Download Trust today and never worry about who owes whom again. It's free, fast, and built for friends.
               </p>
               <a
-                href="#"
+                href="https://drive.google.com/drive/folders/1Bb3J8E4iasxpaT1sZjutUPDVaOO7h1Zv?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-semibold text-lg rounded-full hover:bg-blue-700 transition-all duration-200 shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40 hover:-translate-y-0.5"
               >
                 Download Trust
