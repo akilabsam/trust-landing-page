@@ -1,17 +1,285 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trust — Split Expenses with Friends</title>
-    <meta name="description" content="Track shared expenses with friends effortlessly. No awkward conversations, no forgotten debts." />
-    <link rel="icon" type="image/png" href="/splash-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trust: split bills with friends</title>
+  <meta name="description" content="Add a bill, and each friend approves their share. Trust keeps track of who owes whom.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Split bills with friends, without the awkward asking">
+  <meta property="og:description" content="Add a bill, and each friend approves their share. Trust keeps track of who owes whom.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="config.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+
+<!-- Pictures and icons, copied from the app -->
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 36 36">
+    <rect width="36" height="36" rx="11" fill="#12352C"/>
+    <path d="M10 12h16" stroke="#BFE69B" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M18 13v5.5l-4.5 4 4 4L26 18" fill="none" stroke="#BFE69B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="receipt" viewBox="0 0 150 146">
+    <ellipse cx="86" cy="132" rx="50" ry="6" fill="#12352C" opacity=".14"/>
+    <g transform="rotate(11 84 70)">
+      <path d="M48 15h70v104l-8.7-7-8.8 7-8.7-7-8.8 7-8.7-7-8.8 7-8.7-7-8.8 7z" fill="#C9BB98"/>
+      <path d="M44 12h70v104l-8.7-7-8.8 7-8.7-7-8.8 7-8.7-7-8.8 7-8.7-7-8.8 7z" fill="#FFF7E6"/>
+      <rect x="55" y="25" width="28" height="7" rx="3.5" fill="#167A5F"/>
+      <path d="M55 45h26M55 57h32M55 69h22" stroke="#D9CDB2" stroke-width="5" stroke-linecap="round"/>
+      <path d="M96 45h7M96 57h7M96 69h7" stroke="#12352C" stroke-width="5" stroke-linecap="round"/>
+      <path d="M55 81h48" stroke="#D9CDB2" stroke-width="2" stroke-dasharray="4 4"/>
+    </g>
+    <circle cx="112" cy="102" r="24" fill="#0C5B46"/>
+    <circle cx="110" cy="99" r="24" fill="#1C8E6E"/>
+    <circle cx="110" cy="99" r="17.5" fill="none" stroke="#8FD9B8" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M102 99.5l6 6 11-12" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="38" cy="106" r="17" fill="#D98A1E"/>
+    <circle cx="38" cy="102" r="17" fill="#FFCF4A"/>
+    <circle cx="38" cy="102" r="12" fill="none" stroke="#F0AE2B" stroke-width="2.5"/>
+    <text x="38" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#9A5B0B">Rs</text>
+  </symbol>
+  <symbol id="stamp" viewBox="0 0 112 92">
+    <g transform="rotate(-14 60 50)">
+      <path d="M22 70h72v12H22z" fill="#12352C"/>
+      <rect x="20" y="56" width="76" height="19" rx="6" fill="#1C8E6E"/>
+      <path d="M26 62h64" stroke="#57BD98" stroke-width="3" stroke-linecap="round"/>
+      <path d="M48 57c5-9 2-15 0-21h20c-2 6-5 12 0 21z" fill="#FFF7E6"/>
+      <path d="M62 57c1-9 1-15 0-21h6c-2 6-5 12 0 21z" fill="#E6D8BB"/>
+      <circle cx="58" cy="24" r="16" fill="#0C5B46"/>
+      <circle cx="58" cy="21" r="16" fill="#1C8E6E"/>
+      <path d="M49 17c2-4 5-6 9-6" stroke="#8FD9B8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- Only for sky blocks: the gap where the slice was cut is painted in that colour -->
+  <symbol id="pizza" viewBox="0 0 120 96">
+    <ellipse cx="62" cy="88" rx="44" ry="5" fill="#1B57B0" opacity=".18"/>
+    <circle cx="58" cy="50" r="38" fill="#B5651D"/>
+    <circle cx="58" cy="46" r="38" fill="#F2A54A"/>
+    <circle cx="58" cy="46" r="31" fill="#FFD774"/>
+    <path d="M58 46L99 22 104 60z" fill="#C2DFFF"/>
+    <g fill="#E4573D"><circle cx="42" cy="32" r="7"/><circle cx="38" cy="56" r="7"/><circle cx="60" cy="64" r="7"/><circle cx="62" cy="25" r="5"/></g>
+    <path d="M50 44l5 3M46 66l4-3M68 56l4 2" stroke="#2E8B57" stroke-width="3.5" stroke-linecap="round"/>
+    <g transform="translate(9 -5)">
+      <path d="M66 48l38-17c5 9 6 18 4 28z" fill="#B5651D"/>
+      <path d="M66 45l38-17c5 9 6 18 4 28z" fill="#F2A54A"/>
+      <path d="M66 45l31-14c4 8 5 15 3 23z" fill="#FFD774"/>
+      <circle cx="90" cy="44" r="6" fill="#E4573D"/>
+    </g>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M17 17H7V7"/><path d="M17 7 7 17"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+</svg>
+
+<main>
+  <section class="block hero">
+    <div class="hero-text">
+      <p class="brand"><svg width="36" height="36" aria-hidden="true"><use href="#logo"/></svg>Trust</p>
+      <h1 id="headline">Split bills with friends, without the awkward asking</h1>
+      <p class="lead">Add a bill and pick who shares it. Each friend approves their part, and Trust keeps track of who owes whom.</p>
+      <a class="button" data-cta href="#questions">Split your first bill</a>
+      <p class="note"><span data-cta-note>Opens in your browser, nothing to install.</span> No ads. We never ask for card or bank details.</p>
+      <p class="rating" id="rating" hidden></p>
+    </div>
+
+    <!-- Quick split demo, played by demo.js. As written here it shows the filled-in form, so it also works without scripts. -->
+    <div class="demo quick" data-front="kasun">
+      <div class="steps">
+        <ol>
+          <li>
+            <button class="step" type="button"><span class="bar"><i></i></span><b>Enter what you paid</b></button>
+            <p>Open Quick split, type the amount and give it a name.</p>
+          </li>
+          <li>
+            <button class="step" type="button"><span class="bar"><i></i></span><b>Tick who shared it</b></button>
+            <p>Trust splits it equally and shows each share before you send.</p>
+          </li>
+          <li>
+            <button class="step" type="button"><span class="bar"><i></i></span><b>Friends approve</b></button>
+            <p>Each person gets their own share to approve on their phone.</p>
+          </li>
+          <li>
+            <button class="step" type="button"><span class="bar"><i></i></span><b>Your balance updates</b></button>
+            <p>Amaya approved, so that share counts. The rest wait.</p>
+          </li>
+        </ol>
+        <button class="toggle" type="button" hidden>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>
+          <span>Pause</span>
+        </button>
+      </div>
+
+      <div class="stage" role="img" aria-label="Quick split on two phones. Kasun enters 4,500 rupees for pizza, ticks Amaya and Nuwan, and requests 3,000 rupees. Amaya approves a share of 1,500 rupees, and Kasun's balance shows Amaya owes 1,500 rupees.">
+        <div class="handset kasun" aria-hidden="true">
+          <p class="owner">Kasun's phone</p>
+          <div class="body"><div class="screen">
+            <div class="view">
+              <div class="topbar"><span class="brand"><svg><use href="#logo"/></svg>Trust</span><span class="avatar peach">K</span></div>
+              <div class="card mint balance-card">
+                <svg class="art"><use href="#receipt"/></svg>
+                <p class="label">Your balance</p>
+                <p class="amount"><small>LKR</small> <span class="flip"><span class="old">0.00</span><span class="new">1,500.00</span></span></p>
+                <p class="chip"><svg class="icon"><use href="#i-check"/></svg>Approved shares only</p>
+                <div class="sums">
+                  <div><p class="sub">Owed to you</p><b class="flip"><span class="old">0.00</span><span class="new">1,500.00</span></b></div>
+                  <div><p class="sub">You owe</p><b>0.00</b></div>
+                </div>
+              </div>
+              <div class="tiles">
+                <div class="tile sky" data-part="tile">Request money<b>Quick split</b><svg width="100" height="80"><use href="#pizza"/></svg></div>
+                <div class="tile peach">To approve<b>All approved</b><svg width="94" height="77"><use href="#stamp"/></svg></div>
+              </div>
+              <p class="list-title">Friends</p>
+              <ul class="people">
+                <li><span class="avatar butter">A</span><span class="who">Amaya<span class="sub flip"><span class="old">Settled up</span><span class="new">Owes you</span></span></span><b class="flip owed"><span class="new">+1,500.00</span></b></li>
+                <li><span class="avatar peach">N</span><span class="who">Nuwan<span class="sub">Settled up</span></span></li>
+              </ul>
+              <div class="tabs"><span class="on"><svg class="icon"><use href="#i-home"/></svg>Home</span><span><svg class="icon"><use href="#i-friends"/></svg>Friends</span><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span><span><svg class="icon"><use href="#i-verified"/></svg>Approvals</span><span><svg class="icon"><use href="#i-bell"/></svg>Activity</span></div>
+            </div>
+
+            <div class="view sheet">
+              <div class="appbar"><span class="round"><svg class="icon"><use href="#i-close"/></svg></span><b>Quick split</b></div>
+              <div class="card sky">
+                <svg class="art"><use href="#pizza"/></svg>
+                <p class="label">Amount you paid</p>
+                <p class="money" data-part="amount"><small>LKR</small><span>4500</span><i class="caret"></i></p>
+                <p class="input" data-part="title"><span>Pizza</span><i class="caret"></i></p>
+              </div>
+              <p class="list-title">Split with</p>
+              <ul class="people">
+                <li data-part="you" class="picked"><span class="avatar you">K</span><span class="who">You</span><b class="share">1,500.00</b><span class="check"><svg class="icon"><use href="#i-check"/></svg></span></li>
+                <li data-part="amaya" class="picked"><span class="avatar butter">A</span><span class="who">Amaya</span><b class="share">1,500.00</b><span class="check"><svg class="icon"><use href="#i-check"/></svg></span></li>
+                <li data-part="nuwan" class="picked"><span class="avatar peach">N</span><span class="who">Nuwan</span><b class="share">1,500.00</b><span class="check"><svg class="icon"><use href="#i-check"/></svg></span></li>
+                <li data-part="dilan"><span class="avatar mint">D</span><span class="who">Dilan</span><b class="share"></b><span class="check"><svg class="icon"><use href="#i-check"/></svg></span></li>
+              </ul>
+              <p class="foot">You paid. Each person approves their own share.</p>
+              <p class="fake primary" data-part="request">Request LKR 3,000.00</p>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="handset amaya" aria-hidden="true">
+          <p class="owner">Amaya's phone</p>
+          <div class="body"><div class="screen">
+            <div class="view">
+              <div class="topbar"><span class="large-title">Approvals</span><span class="chip wait waiting"><svg class="icon"><use href="#i-clock"/></svg>1 waiting</span></div>
+              <div class="inbox">
+                <div class="card mint caught-up">
+                  <svg width="150" height="123"><use href="#stamp"/></svg>
+                  <b>All caught up</b>
+                  <p class="sub">When a friend adds you to a bill, your share shows up here to approve.</p>
+                </div>
+                <div class="card peach request">
+                  <svg class="art" width="112" height="109"><use href="#receipt"/></svg>
+                  <p class="sub">Paid by Kasun · 18 Dec</p>
+                  <p class="card-title">Pizza</p>
+                  <p class="sub share">Your share</p>
+                  <p class="amount"><small>LKR</small> 1,500.00</p>
+                  <p class="sub">of LKR 4,500.00 total</p>
+                  <p class="fake primary" data-part="approve"><svg class="icon"><use href="#i-check"/></svg>Approve my share</p>
+                  <div class="pair"><p class="fake">Dispute</p><p class="fake danger">Reject</p></div>
+                </div>
+              </div>
+              <div class="tabs"><span><svg class="icon"><use href="#i-home"/></svg>Home</span><span><svg class="icon"><use href="#i-friends"/></svg>Friends</span><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span><span class="on"><svg class="icon"><use href="#i-verified"/></svg>Approvals<i class="badge">1</i></span><span><svg class="icon"><use href="#i-bell"/></svg>Activity</span></div>
+            </div>
+          </div></div>
+        </div>
+        <span class="touch"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block approve">
+    <div>
+      <h2>Everyone approves their own share</h2>
+      <p>Your friends see the whole bill: who paid, what it was for and how it was split. They can approve their share, dispute it with a reason, or reject it.</p>
+    </div>
+    <div class="panel" role="img" aria-label="A share waiting for approval in Trust: Beach weekend, your share is 12,500 rupees of 50,000 total, with the choices Approve my share, Dispute and Reject.">
+      <div class="card peach" aria-hidden="true">
+        <svg class="art" width="126" height="123"><use href="#receipt"/></svg>
+        <p class="sub">Paid by Amaya · 12 Dec</p>
+        <p class="card-title">Beach weekend</p>
+        <p class="sub share">Your share</p>
+        <p class="amount"><small>LKR</small> 12,500.00</p>
+        <p class="sub">of LKR 50,000.00 total</p>
+        <p class="fake primary"><svg class="icon"><use href="#i-check"/></svg>Approve my share</p>
+        <div class="pair"><p class="fake">Dispute</p><p class="fake danger">Reject</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block balance">
+    <h2>One balance you all agreed to</h2>
+    <p>Only approved shares count, so nobody is surprised later. When a friend pays you back, you confirm it.</p>
+    <div class="total" role="img" aria-label="Example balance in Trust: 4,150 rupees overall. 6,300 owed to you, and you owe 2,150.">
+      <div aria-hidden="true">
+        <p class="sub">Your balance</p>
+        <p class="huge"><small>LKR</small> 4,150.00</p>
+        <p class="chip soft"><svg class="icon"><use href="#i-check"/></svg>Approved shares only</p>
+        <div class="columns">
+          <div><span class="disc"><svg class="icon"><use href="#i-in"/></svg></span><p><span class="sub">Owed to you</span><b>6,300.00</b></p></div>
+          <div><span class="disc"><svg class="icon"><use href="#i-out"/></svg></span><p><span class="sub">You owe</span><b>2,150.00</b></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stays hidden until config.js has real reviews -->
+  <section class="plain" id="reviews" hidden>
+    <h2>What people say</h2>
+    <div id="review-list"></div>
+  </section>
+
+  <section class="plain" id="questions">
+    <h2>Good to know</h2>
+    <dl>
+      <div data-prelaunch>
+        <dt>Do I need to install it?</dt>
+        <dd>No. Trust isn't in the app stores yet. It runs in your browser on iPhone, Android or a computer. Add it to your home screen to open it like an app.</dd>
+      </div>
+      <div>
+        <dt>What if my share is wrong?</dt>
+        <dd>Dispute it and say why. It won't count unless you approve it.</dd>
+      </div>
+      <div>
+        <dt>Does Trust move my money?</dt>
+        <dd>No. Pay your friend however you like, then record it. They confirm when they get it.</dd>
+      </div>
+      <div>
+        <dt>Which currency does it use?</dt>
+        <dd>Sri Lankan rupees (LKR).</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block close">
+    <svg class="stamp" width="180" height="148" aria-hidden="true"><use href="#stamp"/></svg>
+    <h2>Just paid for everyone?</h2>
+    <p>Add the bill now, before anyone forgets.</p>
+    <a class="button mint" data-cta href="#questions">Split your first bill</a>
+  </section>
+</main>
+
+<footer>
+  <p>Names and amounts on this page are examples.</p>
+  <a id="privacy" hidden>Privacy policy</a>
+</footer>
+
+</body>
 </html>
