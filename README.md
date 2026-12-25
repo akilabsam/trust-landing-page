@@ -8,7 +8,7 @@ Set `webApp` in `config.js` to the address of the live web app. Until then the b
 
 ## Put it online
 
-In Vercel, create a second project from this repository and set **Root Directory** to `landing`, with no framework and no build command. Give this page your main address and the app its own, e.g. `example.com` and `app.example.com`.
+`vercel.json` tells Vercel to serve this folder as is, with no framework and no build command. In the Vercel project, leave **Root Directory** empty. Every push to `main` deploys. Give this page your main address and the app its own, e.g. `example.com` and `app.example.com`.
 
 If the app's address changes, update it in Supabase and Google too (steps 6 and 7 in `docs/DEV_GUIDE.md`).
 
