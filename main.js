@@ -3,13 +3,21 @@
   const all = (selector) => document.querySelectorAll(selector);
   const byId = (id) => document.getElementById(id);
 
-  // Where the buttons go: this phone's store if the app is there, otherwise the web app.
+  // Where the buttons go: this phone's store if the app is there, otherwise the Android download.
+  // iPhones can't install that, so they get the web app when there is one.
   const ua = navigator.userAgent;
   const isAndroid = /Android/i.test(ua);
   const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const webApp = config.webApp.replace(/\/+$/, '');
 
-  let target = webApp && { href: `${webApp}/register` };
+  const download = config.apk && { href: config.apk };
+  const web = webApp && {
+    href: `${webApp}/register`,
+    label: 'Split your first bill',
+    note: 'Opens in your browser, nothing to install.',
+  };
+
+  let target = isIos ? web || download : download || web;
   if (isAndroid && config.playStore) {
     target = { href: config.playStore, label: 'Get Trust on Google Play', note: '' };
   } else if (isIos && config.appStore) {
@@ -23,7 +31,7 @@
     });
     if (target.note !== undefined) all('[data-cta-note]').forEach((el) => (el.textContent = target.note));
   } else {
-    console.warn('Set webApp in config.js: the buttons have nowhere to go yet.');
+    console.warn('Set apk or webApp in config.js: the buttons have nowhere to go yet.');
   }
 
   if (config.playStore || config.appStore) all('[data-prelaunch]').forEach((el) => (el.hidden = true));

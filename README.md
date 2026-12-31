@@ -4,7 +4,7 @@ Plain HTML, CSS and a little JavaScript. No build step: open `index.html` to vie
 
 ## Before you publish it
 
-Set `webApp` in `config.js` to the address of the live web app. Until then the buttons only scroll to the questions.
+Check that `apk` in `config.js` links to the latest Android release. The buttons download that file directly. After each new release, update the link.
 
 ## Put it online
 
@@ -16,11 +16,12 @@ If the app's address changes, update it in Supabase and Google too (steps 6 and 
 
 | Stage | What to set in `config.js` | What the buttons do |
 |---|---|---|
-| Now | `webApp` | Open the web app's sign-up page |
-| On Google Play | add `playStore` | Android opens Google Play, everyone else the web app |
+| Now | `apk` | Download the Android app file |
+| Web app is live | add `webApp` | iPhone and iPad open the web app's sign-up page, everyone else gets the download |
+| On Google Play | add `playStore` | Android opens Google Play |
 | On the App Store | add `appStore` | iPhone and iPad open the App Store too |
 
-The "Do I need to install it?" answer disappears once a store link is set.
+The "How do I install it?" answer disappears once a store link is set.
 
 ## Ads and posts
 

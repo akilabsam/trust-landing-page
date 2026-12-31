@@ -1,10 +1,15 @@
 // The only file you need to edit. See README.md.
 window.TRUST = {
-  // Address of the live web app, e.g. 'https://app.example.com'. Needed before you publish this page.
+  // Direct link to the Android app file. The buttons download it straight to the phone.
+  // Update this when you publish a new release.
+  apk: 'https://github.com/akilabsam/trust-landing-page/releases/download/v1.0.0/application-004f7474-4f74-49e5-b2c9-729ed0bc1a04.apk',
+
+  // Address of the live web app, e.g. 'https://app.example.com'. Once filled in, the buttons on
+  // iPhone and iPad open it, because they can't install the Android file.
   webApp: '',
 
   // Leave empty until the app is in the store. Once filled in, the buttons on that kind of phone
-  // open the store instead of the web app.
+  // open the store instead.
   playStore: '',
   appStore: '',
 
